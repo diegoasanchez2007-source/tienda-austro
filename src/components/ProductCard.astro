@@ -1,0 +1,122 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ProductCard from '../components/ProductCard.astro';
+
+const categorias = ['Todos', 'Sombreros', 'Cerámica', 'Licores', 'Perfumería', 'Instrumentos'];
+---
+
+<Layout title="Productos | Tienda Austro">
+  <section class="catalogo">
+    <h1>Nuestros Productos</h1>
+    <p class="subtitulo">Elige una categoría para ver los productos</p>
+
+    <div class="tabs">
+      {categorias.map((cat, index) => (
+        <button
+          type="button"
+          class={index === 0 ? 'tab activa' : 'tab'}
+          data-categoria={cat}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <div class="grid">
+      <div class="card-item" data-categoria="Sombreros">
+        <ProductCard categoria="Sombreros" titulo="Sombrero de paja toquilla" descripcion="Tejido a mano en Sígsig. Fresco, liviano y enrollable." precio="$45.00" icono="👒" fondo="#f4e6c8" />
+      </div>
+      <div class="card-item" data-categoria="Cerámica">
+        <ProductCard categoria="Cerámica" titulo="Jarrón de cerámica" descripcion="Cerámica esmaltada con motivos cañaris, hecha en Cuenca." precio="$28.50" icono="🏺" fondo="#e6efed" />
+      </div>
+      <div class="card-item" data-categoria="Licores">
+        <ProductCard categoria="Licores" titulo="Pájaro Azul" descripcion="Licor artesanal tradicional de Guaranda, destilado de caña." precio="$30.00" icono="🍾" fondo="#e4eef8" />
+      </div>
+      <div class="card-item" data-categoria="Perfumería">
+        <ProductCard categoria="Perfumería" titulo="Perfumes artesanales" descripcion="Esencias naturales elaboradas con hierbas y flores del Austro." precio="$25.00" icono="🌸" fondo="#f9e6ee" />
+      </div>
+      <div class="card-item" data-categoria="Instrumentos">
+        <ProductCard categoria="Instrumentos" titulo="Guitarra artesanal" descripcion="Guitarra acústica de madera fina hecha a mano en el Austro." precio="$80.00" icono="🎸" fondo="#f4e6c8" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script is:inline>
+  const tabs = document.querySelectorAll('.tab');
+  const cards = document.querySelectorAll('.card-item');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const categoria = tab.getAttribute('data-categoria');
+
+      tabs.forEach((t) => t.classList.remove('activa'));
+      tab.classList.add('activa');
+
+      cards.forEach((card) => {
+        const cardCat = card.getAttribute('data-categoria');
+        if (categoria === 'Todos' || cardCat === categoria) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+</script>
+
+<style>
+  .catalogo {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    color: #25201a;
+    margin-bottom: 6px;
+  }
+
+  .subtitulo {
+    color: #7c7369;
+    margin-bottom: 24px;
+    font-size: 0.95rem;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .tab {
+    background: #f3ece2;
+    color: #292522;
+    border: 1px solid #dfd3c3;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .tab.activa {
+    background: #b84a27;
+    color: #ffffff;
+    border-color: #b84a27;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,11 +1,88 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Beneficio from '../components/Beneficio.astro';
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio | Tienda Austro">
+  <main class="hero">
+    <h1>Bienvenidos a Tienda Austro</h1>
+    <p>Descubre lo mejor de las artesanías y tradiciones del Austro ecuatoriano.</p>
+    <a href="/productos" class="btn">Ir a Productos</a>
+  </main>
+
+  <section class="beneficios">
+    <h2>Nuestros Beneficios</h2>
+    <div class="grid-beneficios">
+      <Beneficio
+        icono="🧶"
+        titulo="Hecho a Mano"
+        texto="Elaborado por artesanos locales con técnicas tradicionales."
+      />
+      <Beneficio
+        icono="🤝"
+        titulo="Comercio Justo"
+        texto="Apoyo directo a talleres y creadores de la región."
+      />
+      <Beneficio
+        icono="📦"
+        titulo="Envíos Seguros"
+        texto="Cuidado en cada detalle para que llegue en buen estado."
+      />
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 72px 20px;
+    background-color: #fff9f1;
+    color: #292522;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: #6f675f;
+    margin-bottom: 24px;
+  }
+
+  .btn {
+    display: inline-block;
+    background-color: #b84a27;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .beneficios {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px;
+    text-align: center;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    color: #25201a;
+    margin-bottom: 24px;
+  }
+
+  .grid-beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  @media (max-width: 768px) {
+    .grid-beneficios {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

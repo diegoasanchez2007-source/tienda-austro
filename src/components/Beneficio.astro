@@ -1,0 +1,37 @@
+---
+const { icono, titulo, texto } = Astro.props;
+---
+
+<div class="beneficio-card">
+  <span class="beneficio-icono">{icono}</span>
+  <h3>{titulo}</h3>
+  <p>{texto}</p>
+</div>
+
+<style>
+  .beneficio-card {
+    background: #ffffff;
+    padding: 24px 20px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  }
+
+  .beneficio-icono {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    color: #25201a;
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 0.92rem;
+    color: #6f675f;
+    line-height: 1.45;
+  }
+</style>
