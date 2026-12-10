@@ -1,0 +1,80 @@
+---
+interface Taller {
+  nombre: string;
+  ciudad: string;
+  especialidad: string;
+}
+
+const talleres: Taller[] = [
+  {
+    nombre: "Taller fabricacion sombreros de paja toquilla",
+    ciudad: "Cuenca",
+    especialidad: "Sombreros de paja toquilla tejidos a mano",
+  },
+  {
+    nombre: "Barro y Fuego creacion de ceramica",
+    ciudad: "Chordeleg / Cuenca",
+    especialidad: "Jarrones y piezas de cerámica utilitaria",
+  },
+  {
+    nombre: "Donde nacen las artesanias",
+    ciudad: "Gualaceo",
+    especialidad: "Guitarras artesanales y perfumería botánica",
+  },
+];
+---
+
+<section class="artesanos" aria-labelledby="titulo-artesanos">
+  <div class="artesanos__cabecera">
+    <h2 id="titulo-artesanos">Nuestros artesanos</h2>
+    <p>Talleres locales que mantienen viva la tradición del Austro.</p>
+  </div>
+
+  <div class="artesanos__grid">
+    {
+      talleres.map((taller) => (
+        <article class="taller-card">
+          <h3>{taller.nombre}</h3>
+          <p class="taller-card__ciudad"><strong>Ciudad:</strong> {taller.ciudad}</p>
+          <p class="taller-card__especialidad">
+            <strong>Especialidad:</strong> {taller.especialidad}
+          </p>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .artesanos {
+    padding: 2rem 1rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .artesanos__cabecera {
+    margin-bottom: 1.5rem;
+  }
+
+  .artesanos__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .taller-card {
+    border: 1px solid #d9d9d9;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background: #ffffff;
+  }
+
+  .taller-card h3 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .taller-card p {
+    margin: 0.35rem 0;
+  }
+</style>

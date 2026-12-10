@@ -1,0 +1,163 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Contacto | Tienda Austro">
+  <main class="contacto-page">
+    <div class="contacto-header">
+      <h1>Contacto</h1>
+      <p>¿Tienes dudas sobre pedidos, envíos o nuestros talleres artesanales?</p>
+    </div>
+
+    <div class="contacto-grid">
+      <section class="seccion-escribenos" aria-labelledby="titulo-escribenos">
+        <h2 id="titulo-escribenos">Escríbenos</h2>
+        <form class="form-contacto" action="#" method="post">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" required />
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" required />
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+          </div>
+
+          <button type="submit">Enviar mensaje</button>
+        </form>
+      </section>
+
+      <aside class="barra-lateral" aria-label="Información de atención">
+        <h2>Información del taller</h2>
+        <p><strong>Horario:</strong> Lunes a viernes, 09:00 a 18:00</p>
+        <p><strong>Ubicación:</strong> Centro Histórico, Cuenca, Ecuador</p>
+        <p>
+          <strong>Redes:</strong>
+          <span>Instagram · TikTok · Facebook</span>
+        </p>
+      </aside>
+
+      <section class="seccion-faq" aria-labelledby="titulo-faq">
+        <h2 id="titulo-faq">Preguntas frecuentes</h2>
+        <div class="faq-item">
+          <h3>¿Hacen envíos a todo el país?</h3>
+          <p>Sí, coordinamos envíos seguros a nivel nacional con embalaje protector.</p>
+        </div>
+        <div class="faq-item">
+          <h3>¿Las piezas son hechas a mano?</h3>
+          <p>Cada producto proviene de talleres artesanales del Austro, por lo que puede presentar ligeras variaciones únicas.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  :global(html),
+  :global(body) {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .contacto-page,
+  .contacto-page *,
+  .contacto-page *::before,
+  .contacto-page *::after {
+    box-sizing: border-box;
+  }
+
+  .contacto-page {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .contacto-header {
+    margin-bottom: 1.5rem;
+  }
+
+  .contacto-grid {
+    display: grid;
+    width: 100%;
+    gap: 1.5rem;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas:
+      "escribenos lateral"
+      "faq lateral";
+  }
+
+  .seccion-escribenos {
+    grid-area: escribenos;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background: #fff;
+    min-width: 0;
+  }
+
+  .seccion-faq {
+    grid-area: faq;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background: #fff;
+    min-width: 0;
+  }
+
+  .barra-lateral {
+    grid-area: lateral;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    padding: 1.25rem;
+    background: #fafafa;
+    align-self: start;
+    min-width: 0;
+  }
+
+  .form-contacto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .campo input,
+  .campo textarea {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #b8b8b8;
+    border-radius: 6px;
+    font: inherit;
+  }
+
+  button[type="submit"] {
+    align-self: flex-start;
+    padding: 0.65rem 1.2rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .contacto-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas:
+        "escribenos"
+        "faq"
+        "lateral";
+    }
+  }
+</style>
